@@ -17,7 +17,7 @@ const inquiryNoticeSchema = z.object({
 });
 
 export const sendInquiryNotification = createServerFn({ method: "POST" })
-  .inputValidator((data) => inquiryNoticeSchema.parse(data))
+  .validator((data) => inquiryNoticeSchema.parse(data))
   .handler(async ({ data }) => {
     const { notifyOwner } = await import("@lovable.dev/email-js");
     const audienceLabels = {
