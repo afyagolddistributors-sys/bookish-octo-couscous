@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from "react";
+import { useState, useCallback, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Menu,
   MessageCircle,
@@ -14,15 +15,86 @@ import {
   Wheat,
   X,
 } from "lucide-react";
-import dairyImage from "../assets/healthy-herd-nutrition.jpg.asset.json";
-import mixImage from "../assets/dairy-mineral-mix.jpg.asset.json";
-import supalickImage from "../assets/supalick-growth.jpg.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { sendInquiryNotification } from "@/lib/inquiry-notification.functions";
 import { inquirySchema } from "@/lib/inquiry-schema";
 
 const whatsappNumber = "254719829299";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hello%20AfyaGold%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20products.`;
+
+// Product image sets – served from public/assets/
+const maziwaImages = [
+  { src: "/assets/maziwa-mix-field.jpg",   alt: "AfyaGold Maziwa Mix tub on wooden crate in a lush dairy farm field" },
+  { src: "/assets/maziwa-mix-promo.jpg",   alt: "Revolutionize Your Dairy Farm – Afya Gold Maziwa Mix promo" },
+  { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by Farmers Across Kenya – Maziwa Mix banner" },
+  { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg tub close-up showing label" },
+  { src: "/assets/maziwa-mix-sizes.jpg",   alt: "AfyaGold Maziwa Mix available in 1 kg and 2 kg sizes" },
+];
+
+const supalickImages = [
+  { src: "/assets/both-products.jpg",   alt: "AfyaGold Maziwa Mix and Supalick products side by side" },
+  { src: "/assets/supalick-bag.jpg",    alt: "AfyaGold Supalick orange bag – Complete Mineral Supplement For Fast Growth" },
+  { src: "/assets/supalick-nyama.jpg",  alt: "AfyaGold Nyama Supalick 50 kg bag – For Speedy Growth" },
+  { src: "/assets/stocklick-cow.jpg",   alt: "Healthy dairy cow walking in a paddock with AfyaGold Stocklick products" },
+];
+
+// Gallery strip images (social-proof / brand photos)
+const galleryImages = [
+  { src: "/assets/maziwa-mix-field.jpg",   alt: "Maziwa Mix on farm" },
+  { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by farmers" },
+  { src: "/assets/both-products.jpg",      alt: "Full AfyaGold range" },
+  { src: "/assets/stocklick-cow.jpg",      alt: "Healthy herd" },
+  { src: "/assets/supalick-nyama.jpg",     alt: "Supalick Nyama" },
+  { src: "/assets/afyagold-logo.jpg",      alt: "AfyaGold brand" },
+];
+
+function ProductGallery({ images }: { images: { src: string; alt: string }[] }) {
+  const [active, setActive] = useState(0);
+  const prev = useCallback(() => setActive(i => (i - 1 + images.length) % images.length), [images.length]);
+  const next = useCallback(() => setActive(i => (i + 1) % images.length), [images.length]);
+
+  return (
+    <div className="product-gallery">
+      <div className="product-gallery__main">
+        <img src={images[active].src} alt={images[active].alt} loading="lazy" />
+        {images.length > 1 && (
+          <>
+            <button className="product-gallery__arrow product-gallery__arrow--prev" onClick={prev} aria-label="Previous image">
+              <ChevronLeft size={16} />
+            </button>
+            <button className="product-gallery__arrow product-gallery__arrow--next" onClick={next} aria-label="Next image">
+              <ChevronRight size={16} />
+            </button>
+            <div className="product-gallery__dots">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  className={`product-gallery__dot${i === active ? " product-gallery__dot--active" : ""}`}
+                  onClick={() => setActive(i)}
+                  aria-label={`View image ${i + 1}`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      {images.length > 1 && (
+        <div className="product-gallery__thumbs">
+          {images.map((img, i) => (
+            <button
+              key={i}
+              className={`product-gallery__thumb${i === active ? " product-gallery__thumb--active" : ""}`}
+              onClick={() => setActive(i)}
+              aria-label={`View image ${i + 1}`}
+            >
+              <img src={img.src} alt="" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -155,8 +227,8 @@ function Index() {
           <div className="hero-image-frame">
             <img
               className="hero-image"
-              src={dairyImage.url}
-              alt="AfyaGold Maziwa Mix dairy mineral supplement and Supalick livestock growth product"
+              src="/assets/maziwa-mix-field.jpg"
+              alt="AfyaGold Maziwa Mix dairy mineral supplement on a Kenyan farm"
               fetchPriority="high"
             />
           </div>
@@ -177,8 +249,15 @@ function Index() {
         <div className="benefit-strip__item"><PackageCheck size={20} aria-hidden="true" /><span>Retail &amp; wholesale enquiries</span></div>
       </div>
 
-      <section className="products-section section-pad" id="products">
-        <div className="section-heading">
+      <div className="photo-strip" aria-label="AfyaGold product photos">
+        {galleryImages.map((img, i) => (
+          <div key={i} className="photo-strip__item">
+            <img src={img.src} alt={img.alt} loading="lazy" />
+          </div>
+        ))}
+      </div>
+
+      <section className="products-section section-pad" id="products">        <div className="section-heading">
           <div>
             <div className="eyebrow"><span className="eyebrow__rule" /> GET TO KNOW THE RANGE</div>
             <h2>Nutrition for the<br /><em>work you do.</em></h2>
@@ -188,10 +267,7 @@ function Index() {
 
         <div className="product-grid">
           <article className="product-card product-card--mix">
-            <div className="product-card__image-wrap">
-              <img src={mixImage.url} alt="AfyaGold Maziwa Mix dairy mineral supplement tub for cattle" loading="lazy" />
-              <span className="product-card__index">01</span>
-            </div>
+            <ProductGallery images={maziwaImages} />
             <div className="product-card__body">
               <div className="product-card__eyebrow">DAIRY RANGE</div>
               <div className="product-card__title-row">
@@ -208,10 +284,7 @@ function Index() {
           </article>
 
           <article className="product-card product-card--supalick">
-            <div className="product-card__image-wrap">
-              <img src={supalickImage.url} alt="AfyaGold Supalick mineral supplement bag for livestock" loading="lazy" />
-              <span className="product-card__index">02</span>
-            </div>
+            <ProductGallery images={supalickImages} />
             <div className="product-card__body">
               <div className="product-card__eyebrow">LIVESTOCK RANGE</div>
               <div className="product-card__title-row">
