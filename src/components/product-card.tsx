@@ -16,7 +16,8 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="product-card__actions">
           <Link
             className="product-card__link"
-            to="/products"
+            to="/products/$slug"
+            params={{ slug: product.id }}
             aria-label={`View details for ${product.name}`}
           >
             View details <ArrowRight size={14} aria-hidden="true" />

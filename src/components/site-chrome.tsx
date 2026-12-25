@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { whatsappHref } from "@/lib/products";
+import { whatsappHref, products } from "@/lib/products";
 
 // Anchor targets (#products, #contact…) live on the homepage, so links built on
 // other routes need the "/" prefix while homepage links stay plain anchors.
@@ -119,6 +119,11 @@ export function SiteFooter() {
       <div className="site-footer__links">
         <span>Explore</span>
         <Link to="/products">Our products</Link>
+        {products.map(product => (
+          <Link key={product.id} to="/products/$slug" params={{ slug: product.id }}>
+            {product.name}
+          </Link>
+        ))}
         <a href={href("who-we-serve")}>Who we serve</a>
         <a href={href("about")}>About AfyaGold</a>
       </div>
