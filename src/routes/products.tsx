@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, PackageCheck, Sprout } from "lucide-react";
-import { ClosingNote, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ProductCard } from "@/components/product-card";
 import { products, whatsappHref } from "@/lib/products";
 
@@ -84,8 +84,13 @@ function ProductsPage() {
               </div>
               <h3>For livestock keepers</h3>
               <p>Learn what each product offers and how the label says to use it.</p>
-              <a href="/" aria-label="Go back to the homepage">
-                Back to homepage <ArrowRight size={15} aria-hidden="true" />
+              <a
+                href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%20keep%20livestock%20and%20have%20a%20question%20about%20your%20products.`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Ask a question about livestock products on WhatsApp"
+              >
+                Ask a question <ArrowRight size={15} aria-hidden="true" />
               </a>
             </article>
 
@@ -103,7 +108,6 @@ function ProductsPage() {
         </div>
       </section>
 
-      <ClosingNote />
       <SiteFooter />
     </main>
   );

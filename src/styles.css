@@ -341,6 +341,12 @@
     margin-block: 1rem 0;
   }
 
+  /* Headings on dark green backgrounds must be off-white */
+  .audience-section h2,
+  .contact-section h2 {
+    color: var(--site-offwhite);
+  }
+
   /* ─── buttons ─── */
 
   .button {
@@ -456,14 +462,14 @@
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid var(--site-line);
-    background-color: var(--brand-gold-soft);
+    background-color: oklch(0.97 0.005 90);
   }
 
   .hero-image {
     display: block;
     width: 100%;
     height: 30rem;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
 
@@ -600,14 +606,15 @@
   .product-gallery__main {
     position: relative;
     overflow: hidden;
-    background-color: var(--brand-gold-soft);
+    background-color: oklch(0.97 0.005 90);
   }
 
   .product-gallery__main img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     transition: opacity 0.2s ease;
   }
 
@@ -694,7 +701,8 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
   }
 
   .product-gallery__thumb--active {
@@ -792,10 +800,7 @@
   /* ─── about section ─── */
 
   .about-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 5rem;
+    max-width: 42rem;
   }
 
   .about-copy > p {
@@ -808,29 +813,6 @@
   .about-copy .text-link {
     margin-top: 1.5rem;
     display: inline-flex;
-  }
-
-  /* Text-only about panel (no photo available) */
-  .about-text-panel {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.5rem;
-    padding: 2.5rem;
-    border-radius: 8px;
-    background-color: var(--brand-gold-soft);
-    border: 1px solid oklch(0.72 0.12 78 / 25%);
-    min-height: 20rem;
-  }
-
-  .about-text-panel p {
-    font-size: 1rem;
-    color: var(--brand-green-deep);
-    line-height: 1.75;
-  }
-
-  .about-text-panel p + p {
-    color: var(--site-muted);
   }
 
   /* ─── contact section ─── */
@@ -1296,8 +1278,7 @@
     .hero-break { display: none; }
 
     .audience-section__inner,
-    .contact-section__inner,
-    .about-section {
+    .contact-section__inner {
       grid-template-columns: 1fr;
       gap: 2.5rem;
     }
@@ -1318,11 +1299,6 @@
 
     .site-footer__main {
       grid-column: 1 / -1;
-    }
-
-    .about-text-panel {
-      order: -1;
-      min-height: 12rem;
     }
   }
 

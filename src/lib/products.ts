@@ -25,9 +25,8 @@ export const products: Product[] = [
     askText: "Hello AfyaGold, I'm interested in Maziwa Mix.",
     aboutText: "Hello AfyaGold, please tell me about Maziwa Mix.",
     images: [
-      { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg tub showing label detail" },
-      { src: "/assets/maziwa-mix-sizes.jpg", alt: "AfyaGold Maziwa Mix available in 1 kg and 2 kg sizes" },
-      { src: "/assets/dairy-mineral-mix.jpg", alt: "AfyaGold dairy mineral mix product" },
+      { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg bucket" },
+      { src: "/assets/maziwa-mix-sizes.jpg", alt: "AfyaGold Maziwa Mix 1 kg and 2 kg sizes" },
     ],
   },
   {
@@ -39,18 +38,17 @@ export const products: Product[] = [
     askText: "Hello AfyaGold, I'm interested in Supalick.",
     aboutText: "Hello AfyaGold, please tell me about Supalick.",
     images: [
-      { src: "/assets/both-products.jpg", alt: "AfyaGold Maziwa Mix and Supalick products side by side" },
-      { src: "/assets/supalick-bag.jpg", alt: "AfyaGold Supalick bag — complete mineral supplement" },
-      { src: "/assets/supalick-nyama.jpg", alt: "AfyaGold Nyama Supalick 50 kg bag" },
-      { src: "/assets/stocklick-cow.jpg", alt: "Healthy dairy cow in a paddock" },
+      { src: "/assets/supalick-bag.jpg", alt: "AfyaGold Supalick bag — complete mineral supplement for fast growth" },
+      { src: "/assets/supalick-growth.jpg", alt: "AfyaGold Supalick — for speedy growth" },
+      { src: "/assets/stocklick-cow.jpg", alt: "Healthy cattle in a paddock" },
     ],
   },
 ];
 
-// Hero uses the combined product shot — clean, no baked-in text
+// Hero: clean solo product shot — bucket only, no baked-in promo text
 export const heroImage: ProductImage = {
-  src: "/assets/both-products.jpg",
-  alt: "AfyaGold Maziwa Mix and Supalick livestock nutrition products",
+  src: "/assets/maziwa-mix-closeup.jpg",
+  alt: "AfyaGold Maziwa Mix 10 kg dairy mineral supplement",
 };
 
 export function whatsappLink(message: string): string {

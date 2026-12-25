@@ -10,7 +10,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { sendInquiryNotification } from "@/lib/inquiry-notification.functions";
 import { inquirySchema } from "@/lib/inquiry-schema";
-import { ClosingNote, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ProductCard } from "@/components/product-card";
 import { heroImage, products, whatsappHref } from "@/lib/products";
 
@@ -223,19 +223,6 @@ function Index() {
 
       {/* ── About ── */}
       <section className="about-section section-pad" id="about" aria-label="About AfyaGold">
-        {/* Text-only panel — no clean farm or team photo available yet */}
-        <div className="about-text-panel">
-          <p>
-            AfyaGold is distributed by Max Yield Gold, bringing livestock
-            nutrition products closer to the farmers, families and businesses
-            who need them across Kenya.
-          </p>
-          <p>
-            We believe good conversations are part of good service. Ask us
-            about a product, find out what the label says, or enquire about
-            starting a wholesale account.
-          </p>
-        </div>
         <div className="about-copy">
           <div className="eyebrow">
             <span className="eyebrow__rule" aria-hidden="true" />
@@ -243,17 +230,17 @@ function Index() {
           </div>
           <h2>Rooted in everyday farm life.</h2>
           <p>
-            From small-scale dairy keepers to wholesale retailers, AfyaGold
-            products are made for the people who show up every day for their
-            animals.
+            AfyaGold is distributed by Max Yield Gold, bringing dairy and
+            livestock mineral supplements to farmers, families and businesses
+            across Kenya.
           </p>
           <p>
-            Our team is easy to reach. If you have a question about a product
-            or want to know more about the range, we are only a WhatsApp
-            message away.
+            From small-scale dairy keepers to wholesale retailers, our products
+            are made for the people who show up every day for their animals.
+            We are easy to reach — a WhatsApp message is all it takes.
           </p>
-          <a className="text-link" href="#contact" style={{ marginTop: "1.5rem", display: "inline-flex" }}>
-            Get to know the team <ArrowRight size={16} aria-hidden="true" />
+          <a className="text-link" href={whatsappHref} target="_blank" rel="noreferrer" style={{ marginTop: "1.5rem", display: "inline-flex" }}>
+            Ask us anything <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       </section>
@@ -420,7 +407,6 @@ function Index() {
         </div>
       </section>
 
-      <ClosingNote />
       <SiteFooter />
     </main>
   );
