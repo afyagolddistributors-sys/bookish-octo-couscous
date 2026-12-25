@@ -14,48 +14,44 @@ export type Product = {
   images: ProductImage[];
 };
 
+// Only clean product photos — no marketing posters with baked-in phone numbers or promo text
 export const products: Product[] = [
   {
     id: "maziwa-mix",
     name: "Maziwa Mix",
     variant: "mix",
-    eyebrow: "DAIRY RANGE",
+    eyebrow: "Dairy Range",
     blurb: "Dairy mineral supplement with added vitamins for high-yielding dairy cattle.",
     askText: "Hello AfyaGold, I'm interested in Maziwa Mix.",
     aboutText: "Hello AfyaGold, please tell me about Maziwa Mix.",
     images: [
-      { src: "/assets/maziwa-mix-field.jpg", alt: "AfyaGold Maziwa Mix tub on wooden crate in a lush dairy farm field" },
-      { src: "/assets/maziwa-mix-promo.jpg", alt: "Revolutionize Your Dairy Farm – Afya Gold Maziwa Mix promo" },
-      { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by Farmers Across Kenya – Maziwa Mix banner" },
-      { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg tub close-up showing label" },
+      { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg tub showing label detail" },
       { src: "/assets/maziwa-mix-sizes.jpg", alt: "AfyaGold Maziwa Mix available in 1 kg and 2 kg sizes" },
+      { src: "/assets/dairy-mineral-mix.jpg", alt: "AfyaGold dairy mineral mix product" },
     ],
   },
   {
     id: "supalick",
     name: "Supalick",
     variant: "supalick",
-    eyebrow: "LIVESTOCK RANGE",
-    blurb: "A complete mineral supplement presented for growing and finishing livestock.",
+    eyebrow: "Livestock Range",
+    blurb: "A complete mineral supplement for growing and finishing livestock.",
     askText: "Hello AfyaGold, I'm interested in Supalick.",
     aboutText: "Hello AfyaGold, please tell me about Supalick.",
     images: [
       { src: "/assets/both-products.jpg", alt: "AfyaGold Maziwa Mix and Supalick products side by side" },
-      { src: "/assets/supalick-bag.jpg", alt: "AfyaGold Supalick orange bag – Complete Mineral Supplement For Fast Growth" },
-      { src: "/assets/supalick-nyama.jpg", alt: "AfyaGold Nyama Supalick 50 kg bag – For Speedy Growth" },
-      { src: "/assets/stocklick-cow.jpg", alt: "Healthy dairy cow walking in a paddock with AfyaGold Stocklick products" },
+      { src: "/assets/supalick-bag.jpg", alt: "AfyaGold Supalick bag — complete mineral supplement" },
+      { src: "/assets/supalick-nyama.jpg", alt: "AfyaGold Nyama Supalick 50 kg bag" },
+      { src: "/assets/stocklick-cow.jpg", alt: "Healthy dairy cow in a paddock" },
     ],
   },
 ];
 
-export const galleryImages: ProductImage[] = [
-  { src: "/assets/maziwa-mix-field.jpg", alt: "Maziwa Mix on farm" },
-  { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by farmers" },
-  { src: "/assets/both-products.jpg", alt: "Full AfyaGold range" },
-  { src: "/assets/stocklick-cow.jpg", alt: "Healthy herd" },
-  { src: "/assets/supalick-nyama.jpg", alt: "Supalick Nyama" },
-  { src: "/assets/afyagold-logo.jpg", alt: "AfyaGold brand" },
-];
+// Hero uses the combined product shot — clean, no baked-in text
+export const heroImage: ProductImage = {
+  src: "/assets/both-products.jpg",
+  alt: "AfyaGold Maziwa Mix and Supalick livestock nutrition products",
+};
 
 export function whatsappLink(message: string): string {
   return `${whatsappHref}&text=${encodeURIComponent(message)}`;

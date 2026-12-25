@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowRight, MessageCircle, PackageCheck, Sprout } from "lucide-react";
+import { ArrowRight, MessageCircle, PackageCheck, Sprout } from "lucide-react";
 import { ClosingNote, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ProductCard } from "@/components/product-card";
 import { products, whatsappHref } from "@/lib/products";
@@ -11,12 +11,13 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Browse the AfyaGold product range: Maziwa Mix dairy mineral supplement and Supalick livestock minerals. Ask about sizing, pricing and availability on WhatsApp.",
+          "Browse the AfyaGold range: Maziwa Mix dairy mineral supplement and Supalick livestock minerals. Ask about sizing, pricing and availability on WhatsApp.",
       },
       { property: "og:title", content: "AfyaGold Products" },
       {
         property: "og:description",
-        content: "Maziwa Mix and Supalick — livestock nutrition for Kenyan farms, families and wholesale partners.",
+        content:
+          "Maziwa Mix and Supalick — livestock nutrition for Kenyan farms, families and wholesale partners.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,13 +31,17 @@ function ProductsPage() {
     <main className="site-shell">
       <SiteHeader />
 
-      <section className="products-section section-pad" id="products">
+      <section className="products-section section-pad" id="products" aria-label="AfyaGold product range">
         <div className="section-heading">
-          <div>
-            <div className="eyebrow"><span className="eyebrow__rule" /> THE AFYAGOLD RANGE</div>
-            <h2>Nutrition for the<br /><em>work you do.</em></h2>
+          <div className="eyebrow">
+            <span className="eyebrow__rule" aria-hidden="true" />
+            The AfyaGold range
           </div>
-          <p>Take a closer look at AfyaGold products, then ask the team anything — sizing, pricing or the guidance printed on the label.</p>
+          <h2>Nutrition for the work you do.</h2>
+          <p>
+            Take a closer look at AfyaGold products, then ask the team anything
+            — sizing, pricing or the guidance on the label.
+          </p>
         </div>
 
         <div className="product-grid">
@@ -45,33 +50,54 @@ function ProductsPage() {
           ))}
         </div>
 
-        <div className="products-footnote"><span aria-hidden="true">✳</span> For product directions, follow the product label or ask AfyaGold for guidance.</div>
+        <p className="products-footnote">
+          For product directions, follow the label or ask AfyaGold for guidance.
+        </p>
       </section>
 
-      <section className="audience-section" id="product-help">
+      <section className="audience-section" id="product-help" aria-label="Product support">
         <div className="audience-section__inner">
           <div className="audience-intro">
-            <div className="eyebrow eyebrow--light"><span className="eyebrow__rule" /> STILL DECIDING?</div>
-            <h2>Questions are<br /><em>part of service.</em></h2>
-            <p>Not sure which product fits your animals? Tell us what you keep and what you're aiming for — we'll point you to the right option.</p>
-            <a className="button button--light" href={whatsappHref} target="_blank" rel="noreferrer">
+            <div className="eyebrow eyebrow--light">
+              <span className="eyebrow__rule" aria-hidden="true" />
+              Still deciding?
+            </div>
+            <h2>Questions are part of service.</h2>
+            <p>
+              Not sure which product fits your animals? Tell us what you keep
+              and what you are aiming for — we will point you to the right option.
+            </p>
+            <a
+              className="button button--light"
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+            >
               <MessageCircle size={18} aria-hidden="true" /> Ask on WhatsApp
             </a>
           </div>
+
           <div className="audience-cards">
             <article className="audience-card">
-              <div className="audience-card__number">01 / THE FARM</div>
-              <div className="audience-card__icon"><Sprout size={23} strokeWidth={1.6} aria-hidden="true" /></div>
+              <div className="audience-card__icon">
+                <Sprout size={22} strokeWidth={1.6} aria-hidden="true" />
+              </div>
               <h3>For livestock keepers</h3>
               <p>Learn what each product offers and how the label says to use it.</p>
-              <a href="/">Back to the homepage <ArrowDownRight size={17} aria-hidden="true" /></a>
+              <a href="/" aria-label="Go back to the homepage">
+                Back to homepage <ArrowRight size={15} aria-hidden="true" />
+              </a>
             </article>
-            <article className="audience-card audience-card--gold">
-              <div className="audience-card__number">02 / THE TRADE</div>
-              <div className="audience-card__icon"><PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" /></div>
-              <h3>For retailers &amp; partners</h3>
+
+            <article className="audience-card">
+              <div className="audience-card__icon">
+                <PackageCheck size={22} strokeWidth={1.6} aria-hidden="true" />
+              </div>
+              <h3>For retailers and stockists</h3>
               <p>Buying in bulk? Start a conversation about wholesale pricing and stock.</p>
-              <a href="/#contact">Send a pricing enquiry <ArrowRight size={17} aria-hidden="true" /></a>
+              <a href="/#contact" aria-label="Send a pricing enquiry via the contact form">
+                Send a pricing enquiry <ArrowRight size={15} aria-hidden="true" />
+              </a>
             </article>
           </div>
         </div>
