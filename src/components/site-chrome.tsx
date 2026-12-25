@@ -25,7 +25,7 @@ export function SiteHeader() {
 
       <header className="site-header">
         <Link className="brand" to="/" aria-label="AfyaGold home" onClick={() => setMenuOpen(false)}>
-          <img className="brand__symbol" src="/favicon.svg" alt="" />
+          <img className="brand__symbol" src="/assets/afyagold-logo.jpg" alt="" width="34" height="34" />
           <span className="brand__name">Afya<span>Gold</span></span>
           <span className="brand__descriptor">DISTRIBUTORS · KENYA</span>
         </Link>
@@ -66,7 +66,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__main">
         <Link className="brand brand--footer" to="/">
-          <img className="brand__symbol" src="/favicon.svg" alt="" />
+          <img className="brand__symbol" src="/assets/afyagold-logo.jpg" alt="" width="34" height="34" />
           <span className="brand__name">Afya<span>Gold</span></span>
         </Link>
         <p>Livestock nutrition for everyday farm life.</p>
