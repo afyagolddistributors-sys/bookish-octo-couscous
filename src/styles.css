@@ -858,6 +858,16 @@
     color: var(--brand-gold-deep);
   }
 
+  .product-card__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+  .product-card__actions .product-card__link {
+    margin-top: 0;
+  }
   .products-footnote {
     margin-top: 2.2rem;
     text-align: center;

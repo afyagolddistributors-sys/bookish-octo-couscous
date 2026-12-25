@@ -1,100 +1,22 @@
-import { useState, useCallback, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
   Check,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Menu,
   MessageCircle,
   Milk,
   PackageCheck,
   Sprout,
   Wheat,
-  X,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { sendInquiryNotification } from "@/lib/inquiry-notification.functions";
 import { inquirySchema } from "@/lib/inquiry-schema";
-
-const whatsappNumber = "254719829299";
-const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hello%20AfyaGold%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20products.`;
-
-// Product image sets – served from public/assets/
-const maziwaImages = [
-  { src: "/assets/maziwa-mix-field.jpg",   alt: "AfyaGold Maziwa Mix tub on wooden crate in a lush dairy farm field" },
-  { src: "/assets/maziwa-mix-promo.jpg",   alt: "Revolutionize Your Dairy Farm – Afya Gold Maziwa Mix promo" },
-  { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by Farmers Across Kenya – Maziwa Mix banner" },
-  { src: "/assets/maziwa-mix-closeup.jpg", alt: "AfyaGold Maziwa Mix 10 kg tub close-up showing label" },
-  { src: "/assets/maziwa-mix-sizes.jpg",   alt: "AfyaGold Maziwa Mix available in 1 kg and 2 kg sizes" },
-];
-
-const supalickImages = [
-  { src: "/assets/both-products.jpg",   alt: "AfyaGold Maziwa Mix and Supalick products side by side" },
-  { src: "/assets/supalick-bag.jpg",    alt: "AfyaGold Supalick orange bag – Complete Mineral Supplement For Fast Growth" },
-  { src: "/assets/supalick-nyama.jpg",  alt: "AfyaGold Nyama Supalick 50 kg bag – For Speedy Growth" },
-  { src: "/assets/stocklick-cow.jpg",   alt: "Healthy dairy cow walking in a paddock with AfyaGold Stocklick products" },
-];
-
-// Gallery strip images (social-proof / brand photos)
-const galleryImages = [
-  { src: "/assets/maziwa-mix-field.jpg",   alt: "Maziwa Mix on farm" },
-  { src: "/assets/maziwa-mix-trusted.jpg", alt: "Trusted by farmers" },
-  { src: "/assets/both-products.jpg",      alt: "Full AfyaGold range" },
-  { src: "/assets/stocklick-cow.jpg",      alt: "Healthy herd" },
-  { src: "/assets/supalick-nyama.jpg",     alt: "Supalick Nyama" },
-  { src: "/assets/afyagold-logo.jpg",      alt: "AfyaGold brand" },
-];
-
-function ProductGallery({ images }: { images: { src: string; alt: string }[] }) {
-  const [active, setActive] = useState(0);
-  const prev = useCallback(() => setActive(i => (i - 1 + images.length) % images.length), [images.length]);
-  const next = useCallback(() => setActive(i => (i + 1) % images.length), [images.length]);
-
-  return (
-    <div className="product-gallery">
-      <div className="product-gallery__main">
-        <img src={images[active].src} alt={images[active].alt} loading="lazy" />
-        {images.length > 1 && (
-          <>
-            <button className="product-gallery__arrow product-gallery__arrow--prev" onClick={prev} aria-label="Previous image">
-              <ChevronLeft size={16} />
-            </button>
-            <button className="product-gallery__arrow product-gallery__arrow--next" onClick={next} aria-label="Next image">
-              <ChevronRight size={16} />
-            </button>
-            <div className="product-gallery__dots">
-              {images.map((_, i) => (
-                <button
-                  key={i}
-                  className={`product-gallery__dot${i === active ? " product-gallery__dot--active" : ""}`}
-                  onClick={() => setActive(i)}
-                  aria-label={`View image ${i + 1}`}
-                />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-      {images.length > 1 && (
-        <div className="product-gallery__thumbs">
-          {images.map((img, i) => (
-            <button
-              key={i}
-              className={`product-gallery__thumb${i === active ? " product-gallery__thumb--active" : ""}`}
-              onClick={() => setActive(i)}
-              aria-label={`View image ${i + 1}`}
-            >
-              <img src={img.src} alt="" />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+import { ClosingNote, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { ProductCard } from "@/components/product-card";
+import { galleryImages, products, whatsappHref } from "@/lib/products";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -118,7 +40,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [formState, setFormState] = useState<"idle" | "sending" | "success" | "saved">("idle");
   const [formError, setFormError] = useState("");
   const notifyOwner = sendInquiryNotification;
@@ -165,41 +86,9 @@ function Index() {
     form.reset();
   }
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <main className="site-shell">
-      <div className="announcement-bar">
-        <Sprout aria-hidden="true" size={15} strokeWidth={2} />
-        <span>Livestock nutrition made for everyday farm life</span>
-        <span className="announcement-bar__dot" aria-hidden="true">·</span>
-        <span>Kenya</span>
-      </div>
-
-      <header className="site-header">
-        <a className="brand" href="#home" aria-label="AfyaGold home" onClick={closeMenu}>
-          <img className="brand__symbol" src="/favicon.svg" alt="" />
-          <span className="brand__name">Afya<span>Gold</span></span>
-          <span className="brand__descriptor">DISTRIBUTORS · KENYA</span>
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-        <nav className={`main-nav${menuOpen ? " main-nav--open" : ""}`} aria-label="Main navigation">
-          <a href="#products" onClick={closeMenu}>Our products</a>
-          <a href="#who-we-serve" onClick={closeMenu}>Who we serve</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Get in touch</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="hero-section" id="home">
         <div className="hero-copy">
@@ -212,9 +101,9 @@ function Index() {
             <a className="button button--primary" href={whatsappHref} target="_blank" rel="noreferrer">
               <MessageCircle size={18} aria-hidden="true" /> Chat with us on WhatsApp
             </a>
-            <a className="text-link" href="#products">
+            <Link className="text-link" to="/products">
               Explore our products <ArrowDownRight size={17} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
           <div className="hero-assurance">
             <span className="assurance-mark"><Check size={14} aria-hidden="true" /></span>
@@ -257,7 +146,8 @@ function Index() {
         ))}
       </div>
 
-      <section className="products-section section-pad" id="products">        <div className="section-heading">
+      <section className="products-section section-pad" id="products">
+        <div className="section-heading">
           <div>
             <div className="eyebrow"><span className="eyebrow__rule" /> GET TO KNOW THE RANGE</div>
             <h2>Nutrition for the<br /><em>work you do.</em></h2>
@@ -266,39 +156,9 @@ function Index() {
         </div>
 
         <div className="product-grid">
-          <article className="product-card product-card--mix">
-            <ProductGallery images={maziwaImages} />
-            <div className="product-card__body">
-              <div className="product-card__eyebrow">DAIRY RANGE</div>
-              <div className="product-card__title-row">
-                <h3>Maziwa Mix</h3>
-                <a className="circle-link" href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%27m%20interested%20in%20Maziwa%20Mix.`} target="_blank" rel="noreferrer" aria-label="Ask about Maziwa Mix">
-                  <ArrowRight size={19} aria-hidden="true" />
-                </a>
-              </div>
-              <p>Dairy mineral supplement with added vitamins for high-yielding dairy cattle.</p>
-              <a className="product-card__link" href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20please%20tell%20me%20about%20Maziwa%20Mix.`} target="_blank" rel="noreferrer">
-                Ask about this product <ChevronRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          </article>
-
-          <article className="product-card product-card--supalick">
-            <ProductGallery images={supalickImages} />
-            <div className="product-card__body">
-              <div className="product-card__eyebrow">LIVESTOCK RANGE</div>
-              <div className="product-card__title-row">
-                <h3>Supalick</h3>
-                <a className="circle-link" href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%27m%20interested%20in%20Supalick.`} target="_blank" rel="noreferrer" aria-label="Ask about Supalick">
-                  <ArrowRight size={19} aria-hidden="true" />
-                </a>
-              </div>
-              <p>A complete mineral supplement presented for growing and finishing livestock.</p>
-              <a className="product-card__link" href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20please%20tell%20me%20about%20Supalick.`} target="_blank" rel="noreferrer">
-                Ask about this product <ChevronRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          </article>
+          {products.map(product => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
         <div className="products-footnote"><span aria-hidden="true">✳</span> For product directions, follow the product label or ask AfyaGold for guidance.</div>
       </section>
@@ -319,14 +179,14 @@ function Index() {
               <div className="audience-card__icon"><Sprout size={23} strokeWidth={1.6} aria-hidden="true" /></div>
               <h3>For livestock keepers</h3>
               <p>Explore the products and ask the team about the nutrition options shown on the label.</p>
-              <a href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%20keep%20livestock%20and%20would%20like%20to%20learn%20about%20your%20products.`} target="_blank" rel="noreferrer">Ask a question <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%20keep%20livestock%20and%20would%20like%20to%20learn%20about%20your%20products.`} target="_blank" rel="noreferrer">Ask a question <ArrowDownRight size={16} aria-hidden="true" /></a>
             </article>
             <article className="audience-card audience-card--gold">
               <div className="audience-card__number">02 / THE TRADE</div>
               <div className="audience-card__icon"><PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" /></div>
               <h3>For retailers &amp; partners</h3>
               <p>Interested in stocking or buying in bulk? Start a conversation about wholesale pricing.</p>
-              <a href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%27m%20interested%20in%20wholesale%20or%20retail%20partnership%20information.`} target="_blank" rel="noreferrer">Explore wholesale <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={`${whatsappHref}&text=Hello%20AfyaGold%2C%20I%27m%20interested%20in%20wholesale%20or%20retail%20partnership%20information.`} target="_blank" rel="noreferrer">Explore wholesale <ArrowDownRight size={16} aria-hidden="true" /></a>
             </article>
           </div>
         </div>
@@ -358,7 +218,7 @@ function Index() {
             <a className="contact-whatsapp" href={whatsappHref} target="_blank" rel="noreferrer">
               <span className="contact-whatsapp__icon"><MessageCircle size={19} aria-hidden="true" /></span>
               <span><small>WHATSAPP US</small><strong>+254 719 829 299</strong></span>
-              <ArrowRight className="contact-whatsapp__arrow" size={18} aria-hidden="true" />
+              <ArrowDownRight className="contact-whatsapp__arrow" size={18} aria-hidden="true" />
             </a>
             <div className="contact-copy__note"><span className="status-dot" /> Direct line to AfyaGold</div>
           </div>
@@ -427,37 +287,8 @@ function Index() {
         </div>
       </section>
 
-      <section className="closing-note">
-        <span className="closing-note__leaf" aria-hidden="true">✳</span>
-        <p>Good farms are built one thoughtful choice at a time.</p>
-        <span className="closing-note__leaf" aria-hidden="true">✳</span>
-      </section>
-
-      <footer className="site-footer">
-        <div className="site-footer__main">
-          <a className="brand brand--footer" href="#home">
-            <img className="brand__symbol" src="/favicon.svg" alt="" />
-            <span className="brand__name">Afya<span>Gold</span></span>
-          </a>
-          <p>Livestock nutrition for everyday farm life.</p>
-          <a className="site-footer__social" href="https://vm.tiktok.com/ZS9m1PwA3R8U1-RKjHm/" target="_blank" rel="noreferrer">Follow AfyaGold on TikTok <ArrowRight size={14} aria-hidden="true" /></a>
-        </div>
-        <div className="site-footer__links">
-          <span>EXPLORE</span>
-          <a href="#products">Our products</a>
-          <a href="#who-we-serve">Who we serve</a>
-          <a href="#about">About AfyaGold</a>
-        </div>
-        <div className="site-footer__links site-footer__links--contact">
-          <span>GET IN TOUCH</span>
-          <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
-          <a href="#contact">Pricing enquiry</a>
-        </div>
-        <div className="site-footer__bottom">
-          <span>© {new Date().getFullYear()} AfyaGold Distributors Kenya</span>
-          <span>Made with care for Kenyan farm life <span aria-hidden="true">✳</span></span>
-        </div>
-      </footer>
+      <ClosingNote />
+      <SiteFooter />
     </main>
   );
 }
